@@ -1,27 +1,38 @@
 # Cangyun Design Anything
 
-面向 Codex 与 Claude Code 的设计工作流 skill 骨架，等待填充内容。目前尚未实现具体设计能力，也未安装到本机的 skill 目录。
+Cangyun Design Anything 是面向 Codex 和 Claude Code 的设计 skill，适用于尚未确定具体方案的 PPT、网页 UI 和论文插图任务。它先梳理需求和页面内容，结合参考资料确定风格并生成设计图，再按目标格式重建交付物，最后用截图对照设计图检查效果。
+
+## 示例图集
+
+图集展示社区用这个 skill 做出的示例，分为 PPT、网页 UI 和论文插图三类。可以按类别浏览，也可以按关键词搜索。
+
+[浏览示例图集](https://xlcyun.github.io/cangyun-design-anything-examples/) · [投稿示例](https://github.com/XLCYun/cangyun-design-anything-examples/issues/new?template=style-example.yml)
+
+[![论文插图类别的前两行示例](docs/images/examples-gallery.webp)](https://xlcyun.github.io/cangyun-design-anything-examples/?category=paper)
 
 ## 从这里开始
 
-编辑 [SKILL.md](SKILL.md)，补充适用场景、输入、工作流程和交付标准，再把顶部 `description` 改成准确的能力与触发条件。各处 `TODO` 注释是刻意保留的填写提示，完成后可删除。同步更新 [agents/openai.yaml](agents/openai.yaml) 中的展示文案。
+使用这个 skill 需要图片生成能力。安装后，可以在 Codex 中用 `$cangyun-design-anything` 指定这个 skill，在 Claude Code 中用 `/cangyun-design-anything` 调用。说明任务用途、已有内容和交付格式，有参考图或示例链接也可以一起提供。
+
+> 把下面这段方法说明画成论文插图，参考这张图的配色，交付可编辑的 SVG。
+
+## 仓库结构
 
 ```text
 cangyun-design-anything/
-├── SKILL.md              # 两种工具共用的 skill 入口
-├── agents/openai.yaml    # Codex 的可选展示元数据
-├── references/           # 按需读取的参考资料
-├── scripts/              # 后续需要时添加的辅助脚本
-├── assets/               # 模板、图片等输出素材
-├── README.md
-└── .gitignore
+├── SKILL.md                  # 适用场景、设计流程和交付校验
+├── agents/openai.yaml        # Codex 的展示名称和简介
+├── references/               # 设计参考资料目录，目前为空
+├── scripts/                  # 辅助脚本
+│   └── search_examples.py    # 按类别和关键词检索线上风格示例
+├── assets/                   # 模板和图片素材目录
+├── README.md                 # 使用和安装说明
+└── .gitignore                # Git 忽略规则
 ```
-
-三个资源目录暂用 `.gitkeep` 保留；没有实际用途的目录可删除。添加资源后，在 `SKILL.md` 中写明相对路径及使用条件。
 
 ## 兼容方式
 
-`SKILL.md` 只使用通用的 `name`、`description` YAML 字段和 Markdown 正文，两种工具读取同一份内容。Codex 的展示配置单独放在 `agents/openai.yaml`；共享正文暂不依赖特定产品的工具名、参数替换语法或本机绝对路径。
+Codex 和 Claude Code 共用同一份 `SKILL.md`。文件使用两种工具都支持的 `name`、`description` 字段和 Markdown 正文。
 
 安装位置参考 [Codex 官方文档](https://learn.chatgpt.com/docs/customization/overview#skills)和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)：
 
@@ -30,9 +41,9 @@ cangyun-design-anything/
 | Codex | `~/.agents/skills/cangyun-design-anything/` | `.agents/skills/cangyun-design-anything/` |
 | Claude Code | `~/.claude/skills/cangyun-design-anything/` | `.claude/skills/cangyun-design-anything/` |
 
-## 内容完善后的本地安装
+## 本地安装
 
-在 macOS / Linux 上，可把这个工作副本链接到两个个人安装目录，让后续编辑保持同步。下面的命令仅在目标不存在时创建链接，保留已有目录或链接。
+在 macOS 或 Linux 上，可以把仓库链接到两个工具的个人 skill 目录。确认 `skill_repo` 指向你的仓库路径，再运行下面的命令。命令只在目标路径不存在时创建链接。
 
 ```sh
 skill_repo="$HOME/projects/skill-repos/cangyun-design-anything"
